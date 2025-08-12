@@ -1,0 +1,35 @@
+//8. Подсчёт количества слов в строке
+
+
+#include <iostream>
+#include <string>
+
+using namespace std;
+
+int countWords(const string& str) {
+    int count = 0;
+    bool inWord = false;
+
+    for (char c : str) {
+        if (c != ' ' && !inWord) {
+            inWord = true;
+            count++;
+        }
+        else if (c == ' ') {
+            inWord = false;
+        }
+    }
+    return count;
+}
+
+int main() {
+    setlocale(0, "");
+    system("chcp 1251");
+
+    string input;
+    std::cout << "Введите строку: ";
+    std::cin >> input;
+    
+    std::cout << "Количество слов: " << countWords(input) << endl;
+    return 0;
+}
